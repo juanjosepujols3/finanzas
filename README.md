@@ -95,6 +95,32 @@ Backend:
 - cp .env.example .env
 - npm run dev
 
+## Endpoints base
+- GET /health
+- GET /api/accounts
+- POST /api/accounts
+- GET /api/accounts/:id
+- PUT /api/accounts/:id
+- DELETE /api/accounts/:id
+- GET /api/categories
+- POST /api/categories
+- GET /api/categories/:id
+- PUT /api/categories/:id
+- DELETE /api/categories/:id
+- GET /api/transactions?account_id=&category_id=&month=YYYY-MM
+- POST /api/transactions
+- GET /api/transactions/:id
+- PUT /api/transactions/:id
+- DELETE /api/transactions/:id
+
+## Migraciones DB
+- Archivo: backend/db/migrations/001_init.sql
+- Ejecutar: psql "$DATABASE_URL" -f backend/db/migrations/001_init.sql
+
+## Docker (EasyPanel)
+- backend/Dockerfile
+- frontend/Dockerfile
+
 ## Roadmap corto
 1) CRUD de transacciones y categorias
 2) Dashboard y reportes base

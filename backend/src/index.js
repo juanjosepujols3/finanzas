@@ -2,6 +2,9 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import healthRouter from "./routes/health.js";
+import accountsRouter from "./routes/accounts.js";
+import categoriesRouter from "./routes/categories.js";
+import transactionsRouter from "./routes/transactions.js";
 
 const app = express();
 const port = process.env.PORT || 4000;
@@ -9,6 +12,9 @@ const port = process.env.PORT || 4000;
 app.use(cors());
 app.use(express.json());
 app.use(healthRouter);
+app.use("/api/accounts", accountsRouter);
+app.use("/api/categories", categoriesRouter);
+app.use("/api/transactions", transactionsRouter);
 
 app.get("/", (req, res) => {
   res.json({ name: "finanzas-backend", status: "ok" });
