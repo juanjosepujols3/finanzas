@@ -11,6 +11,7 @@ import { useFinanceStore } from "@/lib/store";
 import { createId } from "@/lib/id";
 import { getGoalProgress } from "@/lib/analytics";
 import { toast } from "sonner";
+import Portal from "@/components/ui/portal";
 
 export default function GoalsPage() {
   const { goals, addGoal, updateGoal, deleteGoal } = useFinanceStore(
@@ -137,30 +138,32 @@ export default function GoalsPage() {
       </Card>
 
       {open && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-4 sm:p-6">
-          <div className="max-h-[85dvh] w-full max-w-lg overflow-y-auto rounded-2xl bg-card p-6 shadow-card">
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold">
-                {editingGoal ? "Editar meta" : "Nueva meta"}
-              </h3>
-              <Button
-                variant="ghost"
-                onClick={() => {
-                  setOpen(false);
-                  setEditing(null);
-                }}
-              >
-                Cerrar
-              </Button>
-            </div>
-            <div className="mt-4">
-              <GoalForm
-                initialValues={editingGoal ?? undefined}
-                onSubmit={handleSave}
-              />
+        <Portal>
+          <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-4 sm:p-6">
+            <div className="max-h-[85dvh] w-full max-w-lg overflow-y-auto rounded-2xl bg-card p-6 shadow-card">
+              <div className="flex items-center justify-between">
+                <h3 className="text-lg font-semibold">
+                  {editingGoal ? "Editar meta" : "Nueva meta"}
+                </h3>
+                <Button
+                  variant="ghost"
+                  onClick={() => {
+                    setOpen(false);
+                    setEditing(null);
+                  }}
+                >
+                  Cerrar
+                </Button>
+              </div>
+              <div className="mt-4">
+                <GoalForm
+                  initialValues={editingGoal ?? undefined}
+                  onSubmit={handleSave}
+                />
+              </div>
             </div>
           </div>
-        </div>
+        </Portal>
       )}
     </div>
   );

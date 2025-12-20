@@ -14,6 +14,7 @@ import { createId } from "@/lib/id";
 import { extractFinanceState } from "@/lib/persistence";
 import type { FinanceState } from "@/types";
 import { toast } from "sonner";
+import Portal from "@/components/ui/portal";
 
 export default function SettingsPage() {
   const fileRef = useRef<HTMLInputElement>(null);
@@ -201,33 +202,35 @@ export default function SettingsPage() {
       </Card>
 
       {editing && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-4 sm:p-6">
-          <div className="max-h-[85dvh] w-full max-w-lg overflow-y-auto rounded-2xl bg-card p-6 shadow-card">
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold">
-                {editingCategory ? "Editar categoria" : "Nueva categoria"}
-              </h3>
-              <Button variant="ghost" onClick={() => setEditing(null)}>
-                Cerrar
-              </Button>
-            </div>
-            <div className="mt-4">
-              <CategoryForm
-                initialValues={editingCategory ?? undefined}
-                onSubmit={(values: CategoryFormValues) => {
-                  if (editingCategory) {
-                    updateCategory(editingCategory.id, values);
-                    toast.success("Categoria actualizada");
-                  } else {
-                    addCategory({ id: createId("cat"), ...values });
-                    toast.success("Categoria creada");
-                  }
-                  setEditing(null);
-                }}
-              />
+        <Portal>
+          <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-4 sm:p-6">
+            <div className="max-h-[85dvh] w-full max-w-lg overflow-y-auto rounded-2xl bg-card p-6 shadow-card">
+              <div className="flex items-center justify-between">
+                <h3 className="text-lg font-semibold">
+                  {editingCategory ? "Editar categoria" : "Nueva categoria"}
+                </h3>
+                <Button variant="ghost" onClick={() => setEditing(null)}>
+                  Cerrar
+                </Button>
+              </div>
+              <div className="mt-4">
+                <CategoryForm
+                  initialValues={editingCategory ?? undefined}
+                  onSubmit={(values: CategoryFormValues) => {
+                    if (editingCategory) {
+                      updateCategory(editingCategory.id, values);
+                      toast.success("Categoria actualizada");
+                    } else {
+                      addCategory({ id: createId("cat"), ...values });
+                      toast.success("Categoria creada");
+                    }
+                    setEditing(null);
+                  }}
+                />
+              </div>
             </div>
           </div>
-        </div>
+        </Portal>
       )}
     </div>
   );

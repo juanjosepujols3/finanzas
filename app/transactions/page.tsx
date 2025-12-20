@@ -17,6 +17,7 @@ import { useFinanceStore } from "@/lib/store";
 import { useUIStore } from "@/lib/ui-store";
 import { createId } from "@/lib/id";
 import { toast } from "sonner";
+import Portal from "@/components/ui/portal";
 
 export default function TransactionsPage() {
   const searchRef = useRef<HTMLInputElement>(null);
@@ -229,32 +230,34 @@ export default function TransactionsPage() {
       </Card>
 
       {open && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-4 sm:p-6">
-          <div className="max-h-[85dvh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-card p-6 shadow-card">
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold">
-                {editingTransaction ? "Editar transaccion" : "Nueva transaccion"}
-              </h3>
-              <Button
-                variant="ghost"
-                onClick={() => {
-                  setOpen(false);
-                  setEditing(null);
-                }}
-              >
-                Cerrar
-              </Button>
-            </div>
-            <div className="mt-4">
-              <TransactionForm
-                categories={categories}
-                initialValues={editingTransaction ?? undefined}
-                onSubmit={handleSave}
-                submitLabel={editingTransaction ? "Guardar" : "Crear"}
-              />
+        <Portal>
+          <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-4 sm:p-6">
+            <div className="max-h-[85dvh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-card p-6 shadow-card">
+              <div className="flex items-center justify-between">
+                <h3 className="text-lg font-semibold">
+                  {editingTransaction ? "Editar transaccion" : "Nueva transaccion"}
+                </h3>
+                <Button
+                  variant="ghost"
+                  onClick={() => {
+                    setOpen(false);
+                    setEditing(null);
+                  }}
+                >
+                  Cerrar
+                </Button>
+              </div>
+              <div className="mt-4">
+                <TransactionForm
+                  categories={categories}
+                  initialValues={editingTransaction ?? undefined}
+                  onSubmit={handleSave}
+                  submitLabel={editingTransaction ? "Guardar" : "Crear"}
+                />
+              </div>
             </div>
           </div>
-        </div>
+        </Portal>
       )}
     </div>
   );
