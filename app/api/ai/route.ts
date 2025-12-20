@@ -4,6 +4,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { generateAIResponse } from "@/lib/ai/client";
 import { getAIConfig } from "@/lib/ai/settings";
+import { aiPlanSchema } from "@/lib/ai/plan-schema";
 
 const requestSchema = z.object({
   prompt: z.string().min(3).max(1000),
@@ -34,7 +35,22 @@ export async function POST(req: Request) {
       apiKey: config.apiKey,
       model: config.model
     });
-    return NextResponse.json({ reply, provider: config.provider });
+    let structured = null;
+    try {
+      const json = JSON.parse(reply);
+      const parsedPlan = aiPlanSchema.safeParse(json);
+      if (parsedPlan.success) {
+        structured = parsedPlan.data;
+      }
+    } catch (error) {
+      structured = null;
+    }
+
+    if (structured) {
+      return NextResponse.json({ format: "structured", data: structured });
+    }
+
+    return NextResponse.json({ format: "text", reply });
   } catch (error) {
     return NextResponse.json(
       {

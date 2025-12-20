@@ -2,11 +2,12 @@ import type { AIProvider } from "@/lib/ai/providers";
 
 const SYSTEM_PROMPT =
   "Eres un asesor financiero personal. Responde en espanol claro, con pasos accionables y objetivos realistas. " +
-  "No hagas promesas ni ofrezcas asesoramiento legal. Usa bullets y cifras cuando sea posible.";
+  "No hagas promesas ni ofrezcas asesoramiento legal. Usa cifras cuando sea posible. " +
+  "Responde SOLO en JSON valido y sin texto adicional.";
 
 function buildUserPrompt(prompt: string, context: unknown) {
   const contextBlock = context ? JSON.stringify(context, null, 2) : "{}";
-  return `Contexto del usuario (resumen):\n${contextBlock}\n\nSolicitud: ${prompt}\n\nEntrega un plan claro y concreto.`;
+  return `Contexto del usuario (resumen):\n${contextBlock}\n\nSolicitud: ${prompt}\n\nDevuelve JSON con esta forma:\n{\n  \"summary\": string,\n  \"goal\": { \"name\": string, \"targetAmount\": number, \"targetDate\"?: string, \"currentAmount\"?: number },\n  \"monthlyPlan\"?: [{ \"month\": string, \"amount\": number, \"note\"?: string }],\n  \"adjustments\"?: [{ \"category\": string, \"action\": string, \"monthlyImpact\": number }],\n  \"alerts\"?: string[],\n  \"checklist\"?: string[],\n  \"assumptions\"?: string[]\n}\n\nNo incluyas markdown.`;
 }
 
 export async function generateAIResponse({

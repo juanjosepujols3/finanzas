@@ -43,30 +43,16 @@ pnpm prisma:generate
 pnpm prisma:migrate
 ```
 
-## IA (OpenAI / Claude / Gemini)
-Configura una de estas opciones en tu `.env` o EasyPanel:
-
-```
-AI_PROVIDER=openai
-OPENAI_API_KEY=...
-OPENAI_MODEL=gpt-4o-mini
-```
-
-```
-AI_PROVIDER=claude
-ANTHROPIC_API_KEY=...
-CLAUDE_MODEL=claude-3-5-sonnet-20240620
-```
-
-```
-AI_PROVIDER=gemini
-GEMINI_API_KEY=...
-GEMINI_MODEL=gemini-1.5-flash
-```
-
+## IA (OpenAI)
 Si quieres guardar la key desde la UI (Ajustes → Keys), agrega:
 ```
 AI_KEYS_SECRET=una-clave-larga-y-segura
+```
+
+Si prefieres usar variables de entorno:
+```
+OPENAI_API_KEY=...
+OPENAI_MODEL=gpt-4o-mini
 ```
 
 ## Build
