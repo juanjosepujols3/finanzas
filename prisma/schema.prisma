@@ -55,3 +55,13 @@ model VerificationToken {
 
   @@unique([identifier, token])
 }
+
+model AISettings {
+  id             Int      @id
+  provider       String
+  apiKeyEncrypted String
+  apiKeyLast4    String
+  model          String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}

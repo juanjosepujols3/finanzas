@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
@@ -40,6 +40,21 @@ export default function SettingsPage() {
 
   const [editing, setEditing] = useState<string | null>(null);
   const editingCategory = categories.find((cat) => cat.id === editing);
+  const [aiModel, setAiModel] = useState("gpt-4o-mini");
+  const [aiKey, setAiKey] = useState("");
+  const [aiKeyMasked, setAiKeyMasked] = useState("");
+
+  useEffect(() => {
+    fetch("/api/ai/settings")
+      .then((res) => res.json())
+      .then((data) => {
+        setAiModel(data?.model ?? "gpt-4o-mini");
+        setAiKeyMasked(data?.keyMasked ?? "");
+      })
+      .catch(() => {
+        setAiKeyMasked("");
+      });
+  }, []);
 
   const handleExport = () => {
     const data = JSON.stringify(
@@ -198,6 +213,68 @@ export default function SettingsPage() {
               </Button>
             )}
           </ConfirmDialog>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Keys (IA)</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid gap-4 md:grid-cols-2">
+            <div>
+              <p className="mb-2 text-sm font-medium">Proveedor</p>
+              <Input value="OpenAI" readOnly />
+            </div>
+            <div>
+              <p className="mb-2 text-sm font-medium">Modelo</p>
+              <Input
+                value={aiModel}
+                onChange={(event) => setAiModel(event.target.value)}
+                placeholder="gpt-4o-mini"
+              />
+            </div>
+          </div>
+          <div>
+            <p className="mb-2 text-sm font-medium">API Key</p>
+            <Input
+              type="password"
+              value={aiKey}
+              onChange={(event) => setAiKey(event.target.value)}
+              placeholder="sk-..."
+            />
+            {aiKeyMasked && (
+              <p className="mt-2 text-xs text-muted-foreground">
+                Key actual: {aiKeyMasked}
+              </p>
+            )}
+            <p className="mt-2 text-xs text-muted-foreground">
+              La key se guarda cifrada en la base de datos.
+            </p>
+          </div>
+          <Button
+            onClick={async () => {
+              if (!aiKey) {
+                toast.error("Ingresa la API key");
+                return;
+              }
+              const res = await fetch("/api/ai/settings", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ apiKey: aiKey, model: aiModel })
+              });
+              if (!res.ok) {
+                toast.error("No se pudo guardar la key");
+                return;
+              }
+              const data = await res.json();
+              setAiKey("");
+              setAiKeyMasked(data?.keyMasked ?? "");
+              toast.success("Keys actualizadas");
+            }}
+          >
+            Guardar
+          </Button>
         </CardContent>
       </Card>
 

@@ -12,30 +12,39 @@ function buildUserPrompt(prompt: string, context: unknown) {
 export async function generateAIResponse({
   provider,
   prompt,
-  context
+  context,
+  apiKey,
+  model
 }: {
   provider: AIProvider;
   prompt: string;
   context: unknown;
+  apiKey?: string;
+  model?: string;
 }) {
   if (provider === "openai") {
-    return openAIResponse(prompt, context);
+    return openAIResponse(prompt, context, apiKey, model);
   }
   if (provider === "claude") {
-    return claudeResponse(prompt, context);
+    return claudeResponse(prompt, context, apiKey, model);
   }
-  return geminiResponse(prompt, context);
+  return geminiResponse(prompt, context, apiKey, model);
 }
 
-async function openAIResponse(prompt: string, context: unknown) {
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) throw new Error("openai_not_configured");
-  const model = process.env.OPENAI_MODEL ?? "gpt-4o-mini";
+async function openAIResponse(
+  prompt: string,
+  context: unknown,
+  apiKey?: string,
+  modelOverride?: string
+) {
+  const key = apiKey ?? process.env.OPENAI_API_KEY;
+  if (!key) throw new Error("openai_not_configured");
+  const model = modelOverride ?? process.env.OPENAI_MODEL ?? "gpt-4o-mini";
   const res = await fetch("https://api.openai.com/v1/chat/completions", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${apiKey}`
+      Authorization: `Bearer ${key}`
     },
     body: JSON.stringify({
       model,
@@ -56,15 +65,20 @@ async function openAIResponse(prompt: string, context: unknown) {
   return data.choices?.[0]?.message?.content ?? "Sin respuesta";
 }
 
-async function claudeResponse(prompt: string, context: unknown) {
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) throw new Error("claude_not_configured");
-  const model = process.env.CLAUDE_MODEL ?? "claude-3-5-sonnet-20240620";
+async function claudeResponse(
+  prompt: string,
+  context: unknown,
+  apiKey?: string,
+  modelOverride?: string
+) {
+  const key = apiKey ?? process.env.ANTHROPIC_API_KEY;
+  if (!key) throw new Error("claude_not_configured");
+  const model = modelOverride ?? process.env.CLAUDE_MODEL ?? "claude-3-5-sonnet-20240620";
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "x-api-key": apiKey,
+      "x-api-key": key,
       "anthropic-version": "2023-06-01"
     },
     body: JSON.stringify({
@@ -85,12 +99,17 @@ async function claudeResponse(prompt: string, context: unknown) {
   return content ?? "Sin respuesta";
 }
 
-async function geminiResponse(prompt: string, context: unknown) {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) throw new Error("gemini_not_configured");
-  const model = process.env.GEMINI_MODEL ?? "gemini-1.5-flash";
+async function geminiResponse(
+  prompt: string,
+  context: unknown,
+  apiKey?: string,
+  modelOverride?: string
+) {
+  const key = apiKey ?? process.env.GEMINI_API_KEY;
+  if (!key) throw new Error("gemini_not_configured");
+  const model = modelOverride ?? process.env.GEMINI_MODEL ?? "gemini-1.5-flash";
   const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
     {
       method: "POST",
       headers: {

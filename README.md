@@ -64,6 +64,11 @@ GEMINI_API_KEY=...
 GEMINI_MODEL=gemini-1.5-flash
 ```
 
+Si quieres guardar la key desde la UI (Ajustes → Keys), agrega:
+```
+AI_KEYS_SECRET=una-clave-larga-y-segura
+```
+
 ## Build
 ```bash
 pnpm build

@@ -1,27 +1,21 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Sparkles } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Select } from "@/components/ui/select";
 import { useFinanceStore } from "@/lib/store";
 import { useUIStore } from "@/lib/ui-store";
 import { filterByMonth, getBudgetStatus, getCategoryTotals, sumByType } from "@/lib/analytics";
 import { toast } from "sonner";
 
-const providers = [
-  { value: "openai", label: "OpenAI" },
-  { value: "claude", label: "Claude" },
-  { value: "gemini", label: "Gemini" }
-];
-
 export default function AssistantBar() {
   const [prompt, setPrompt] = useState("");
   const [reply, setReply] = useState("");
   const [loading, setLoading] = useState(false);
-  const [provider, setProvider] = useState("openai");
+  const [keyMasked, setKeyMasked] = useState("");
+  const [model, setModel] = useState("gpt-4o-mini");
 
   const { selectedMonth } = useUIStore();
   const { transactions, categories, budgets, goals, settings } = useFinanceStore(
@@ -76,6 +70,24 @@ export default function AssistantBar() {
     };
   }, [transactions, categories, budgets, goals, settings, selectedMonth]);
 
+  useEffect(() => {
+    let mounted = true;
+    fetch("/api/ai/settings")
+      .then((res) => res.json())
+      .then((data) => {
+        if (!mounted) return;
+        setKeyMasked(data?.keyMasked ?? "");
+        setModel(data?.model ?? "gpt-4o-mini");
+      })
+      .catch(() => {
+        if (!mounted) return;
+        setKeyMasked("");
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
   const handleSubmit = async () => {
     if (!prompt.trim()) return;
     setLoading(true);
@@ -84,7 +96,7 @@ export default function AssistantBar() {
       const res = await fetch("/api/ai", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt, provider, context })
+        body: JSON.stringify({ prompt, context })
       });
       const data = await res.json();
       if (!res.ok) {
@@ -111,19 +123,25 @@ export default function AssistantBar() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Select value={provider} onChange={(event) => setProvider(event.target.value)}>
-            {providers.map((item) => (
-              <option key={item.value} value={item.value}>
-                {item.label}
-              </option>
-            ))}
-          </Select>
           <Button variant="outline" onClick={() => setReply("")}>
             Limpiar
           </Button>
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+          <span className="rounded-full bg-muted px-2 py-1">Proveedor: OpenAI</span>
+          <span className="rounded-full bg-muted px-2 py-1">Modelo: {model}</span>
+          {keyMasked ? (
+            <span className="rounded-full bg-muted px-2 py-1">
+              Key: {keyMasked}
+            </span>
+          ) : (
+            <span className="rounded-full bg-amber-500/20 px-2 py-1 text-amber-600">
+              Configura tu key en Ajustes → Keys
+            </span>
+          )}
+        </div>
         <Textarea
           value={prompt}
           onChange={(event) => setPrompt(event.target.value)}
