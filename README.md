@@ -9,6 +9,7 @@ App web moderna de finanzas personales con datos locales y UX tipo fintech. Incl
 - Recharts
 - Zustand + localStorage (migracion simple)
 - zod + react-hook-form
+- NextAuth + Prisma + Postgres (auth)
 
 ## Requisitos
 - Node 18+
@@ -22,6 +23,23 @@ pnpm install
 ## Desarrollo
 ```bash
 pnpm dev
+```
+
+## Auth (correo + Google + GitHub)
+1) Crea el archivo `.env` con base en `.env.example`.
+2) Genera un secreto:
+```bash
+openssl rand -base64 32
+```
+3) Crea credenciales OAuth:
+- Google: https://console.cloud.google.com/apis/credentials
+  - Authorized redirect URI: `http://localhost:3000/api/auth/callback/google`
+- GitHub: https://github.com/settings/developers
+  - Authorization callback URL: `http://localhost:3000/api/auth/callback/github`
+4) Migra la DB con Prisma:
+```bash
+pnpm prisma:generate
+pnpm prisma:migrate
 ```
 
 ## Build

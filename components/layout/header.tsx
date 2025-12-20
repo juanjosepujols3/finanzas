@@ -6,11 +6,14 @@ import QuickAddDialog from "@/components/quick-add-dialog";
 import { useUIStore } from "@/lib/ui-store";
 import { useHydrated } from "@/lib/use-hydrated";
 import { usePathname } from "next/navigation";
+import { useSession, signOut } from "next-auth/react";
+import { Button } from "@/components/ui/button";
 
 export default function Header() {
   const hydrated = useHydrated();
   const { selectedMonth, setSelectedMonth } = useUIStore();
   const pathname = usePathname();
+  const { data } = useSession();
   const titleMap: Record<string, string> = {
     "/": "Dashboard",
     "/transactions": "Transacciones",
@@ -35,6 +38,11 @@ export default function Header() {
           )}
           <QuickAddDialog />
           <ThemeToggle />
+          {data?.user && (
+            <Button variant="outline" onClick={() => signOut()}>
+              Salir
+            </Button>
+          )}
         </div>
       </div>
     </header>
