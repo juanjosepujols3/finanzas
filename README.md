@@ -10,6 +10,7 @@ App web moderna de finanzas personales con datos locales y UX tipo fintech. Incl
 - Zustand + localStorage (migracion simple)
 - zod + react-hook-form
 - NextAuth + Prisma + Postgres (auth)
+- Asistente IA multi-proveedor (OpenAI, Claude, Gemini)
 
 ## Requisitos
 - Node 18+
@@ -40,6 +41,27 @@ openssl rand -base64 32
 ```bash
 pnpm prisma:generate
 pnpm prisma:migrate
+```
+
+## IA (OpenAI / Claude / Gemini)
+Configura una de estas opciones en tu `.env` o EasyPanel:
+
+```
+AI_PROVIDER=openai
+OPENAI_API_KEY=...
+OPENAI_MODEL=gpt-4o-mini
+```
+
+```
+AI_PROVIDER=claude
+ANTHROPIC_API_KEY=...
+CLAUDE_MODEL=claude-3-5-sonnet-20240620
+```
+
+```
+AI_PROVIDER=gemini
+GEMINI_API_KEY=...
+GEMINI_MODEL=gemini-1.5-flash
 ```
 
 ## Build
