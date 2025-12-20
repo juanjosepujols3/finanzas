@@ -7,7 +7,7 @@ dist
 coverage
 
 # Vite
-frontend/dist
+web/dist
 
 # Logs
 npm-debug.log*

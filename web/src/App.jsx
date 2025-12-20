@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const apiBase = import.meta.env.VITE_API_URL || "http://localhost:4000";
+const apiBase = import.meta.env.VITE_API_URL || "";
 
 export default function App() {
   const [status, setStatus] = useState("cargando");

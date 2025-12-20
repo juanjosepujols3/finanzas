@@ -80,20 +80,19 @@ App web para administrar ingresos, gastos, presupuestos y metas. Pensada para un
 - Cuentas -> Movimientos -> Nueva transaccion
 
 ## Estructura inicial
-- frontend: React (Vite)
-- backend: Node.js + Express + Postgres
+- src: API Node.js + Express + Postgres
+- web: React (Vite)
+- db: migraciones SQL
 
 ## Comandos locales
-Frontend:
-- cd frontend
-- npm install
-- npm run dev
-
-Backend:
-- cd backend
+API:
 - npm install
 - cp .env.example .env
-- npm run dev
+- npm run dev:api
+
+Web:
+- npm run install:web
+- npm run dev:web
 
 ## Endpoints base
 - GET /health
@@ -114,12 +113,11 @@ Backend:
 - DELETE /api/transactions/:id
 
 ## Migraciones DB
-- Archivo: backend/db/migrations/001_init.sql
-- Ejecutar: psql "$DATABASE_URL" -f backend/db/migrations/001_init.sql
+- Archivo: db/migrations/001_init.sql
+- Ejecutar: psql "$DATABASE_URL" -f db/migrations/001_init.sql
 
 ## Docker (EasyPanel)
-- backend/Dockerfile
-- frontend/Dockerfile
+- Dockerfile (raiz)
 
 ## Roadmap corto
 1) CRUD de transacciones y categorias

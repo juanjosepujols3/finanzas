@@ -1,10 +1,13 @@
 {
-  "name": "finanzas-backend",
+  "name": "finanzas",
   "version": "0.1.0",
-  "type": "module",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "node src/index.js",
+    "dev:api": "node src/index.js",
+    "dev:web": "npm --prefix web run dev",
+    "build:web": "npm --prefix web run build",
+    "install:web": "npm --prefix web install",
     "start": "node src/index.js"
   },
   "dependencies": {
