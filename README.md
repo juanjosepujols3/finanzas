@@ -79,6 +79,22 @@ App web para administrar ingresos, gastos, presupuestos y metas. Pensada para un
 - Dashboard -> Metas -> Aporte
 - Cuentas -> Movimientos -> Nueva transaccion
 
+## Estructura inicial
+- frontend: React (Vite)
+- backend: Node.js + Express + Postgres
+
+## Comandos locales
+Frontend:
+- cd frontend
+- npm install
+- npm run dev
+
+Backend:
+- cd backend
+- npm install
+- cp .env.example .env
+- npm run dev
+
 ## Roadmap corto
 1) CRUD de transacciones y categorias
 2) Dashboard y reportes base

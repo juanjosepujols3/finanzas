@@ -1,0 +1,18 @@
+node_modules
+.env
+.env.local
+.env.*.local
+.DS_Store
+dist
+coverage
+
+# Vite
+frontend/dist
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Docker
+*.log
