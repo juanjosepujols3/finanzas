@@ -3,11 +3,9 @@ node_modules
 .env.local
 .env.*.local
 .DS_Store
-dist
+.next
+out
 coverage
-
-# Vite
-web/dist
 
 # Logs
 npm-debug.log*

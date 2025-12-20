@@ -1,132 +1,42 @@
-# Finanzas personales (local)
+# Finanzas Personales
 
-App web para administrar ingresos, gastos, presupuestos y metas. Pensada para una experiencia simple y con datos en tu propia infraestructura.
+App web moderna de finanzas personales con datos locales y UX tipo fintech. Incluye dashboard, transacciones, presupuestos, metas y ajustes con persistencia en localStorage.
 
-## Vision
-- Simple y rapida de usar
-- Datos siempre en tu equipo
-- Reportes claros para tomar decisiones
+## Stack
+- Next.js 14 (App Router) + TypeScript
+- TailwindCSS
+- shadcn/ui (componentes base custom) + lucide-react
+- Recharts
+- Zustand + localStorage (migracion simple)
+- zod + react-hook-form
 
-## Problemas que resuelve
-- Saber en que se gasta y cuanto queda cada mes
-- Evitar pasarse de presupuesto
-- Planificar metas de ahorro con fechas realistas
-- Tener visibilidad real de todas las cuentas
+## Requisitos
+- Node 18+
+- pnpm recomendado
 
-## Alcance MVP
-- Registro de transacciones (ingreso / gasto / transferencia)
-- Categorias y subcategorias personalizables
-- Presupuestos mensuales por categoria
-- Metas de ahorro con progreso y aportes sugeridos
-- Resumen mensual y balance general
-- Importacion CSV basica desde bancos
+## Instalacion
+```bash
+pnpm install
+```
 
-## Funcionalidades clave
-- Ingresos: salario, extras, recurrentes
-- Gastos: fijos y variables con etiquetas
-- Cuentas: efectivo, bancos, tarjetas
-- Metas: objetivo, fecha, avance, aportes
-- Presupuestos: limites y alertas por categoria
-- Reportes: tendencia, distribucion, top gastos
+## Desarrollo
+```bash
+pnpm dev
+```
 
-## Reglas de negocio
-- Toda transaccion tiene categoria y cuenta
-- Transferencias afectan dos cuentas
-- Presupuestos se comparan contra gastos del mes
-- Metas se actualizan con aportes manuales o automaticos
+## Build
+```bash
+pnpm build
+pnpm start
+```
 
-## Pantallas clave
-- Dashboard: balance, gastos del mes, alertas de presupuesto
-- Transacciones: lista, filtros, edicion rapida
-- Cuentas: saldo actual y movimientos
-- Presupuestos: topes por categoria y alertas
-- Metas: objetivo, aporte mensual sugerido, progreso
-- Reportes: distribucion por categoria y tendencia mensual
-- Configuracion: moneda, inicio de mes, backup local
+## Estructura
+- app: rutas
+- components: UI y piezas reutilizables
+- lib: store, formatters, analytics, persistencia
+- types: modelos
 
-## Datos (modelo base)
-- Transaction: id, date, type, amount, categoryId, note, accountId, toAccountId?
-- Category: id, name, parentId
-- Budget: id, month, categoryId, limit
-- Goal: id, name, targetAmount, currentAmount, targetDate, monthlyContribution
-- Account: id, name, type, balance
-
-## Reportes base
-- Balance mensual (ingresos - gastos)
-- Gastos por categoria (pie)
-- Tendencia 6-12 meses (linea)
-- Top 10 gastos del mes
-
-## Stack propuesto
-- Frontend: React (Vite)
-- Backend: Node.js + Express
-- DB: Postgres
-- Infra: Docker + EasyPanel
-- Backup: export a CSV y JSON
-
-## Wireframes (boceto textual)
-- Dashboard: tarjetas de balance, gastos del mes, alertas de presupuesto, metas destacadas
-- Transacciones: tabla con filtros por mes, categoria, cuenta, tipo
-- Cuentas: lista de cuentas con saldo y acceso a movimientos
-- Presupuestos: tabla por categoria, limite, % usado
-- Metas: cards con progreso y aporte sugerido
-- Reportes: graficas de distribucion y tendencia
-
-## Flujo de pantallas
-- Login -> Dashboard
-- Dashboard -> Transacciones -> Detalle/Edicion
-- Dashboard -> Presupuestos -> Ajustar limite
-- Dashboard -> Metas -> Aporte
-- Cuentas -> Movimientos -> Nueva transaccion
-
-## Estructura inicial
-- src: API Node.js + Express + Postgres
-- web: React (Vite)
-- db: migraciones SQL
-
-## Comandos locales
-API:
-- npm install
-- cp .env.example .env
-- npm run dev:api
-
-Web:
-- npm run install:web
-- npm run dev:web
-
-## Endpoints base
-- GET /health
-- GET /api/accounts
-- POST /api/accounts
-- GET /api/accounts/:id
-- PUT /api/accounts/:id
-- DELETE /api/accounts/:id
-- GET /api/categories
-- POST /api/categories
-- GET /api/categories/:id
-- PUT /api/categories/:id
-- DELETE /api/categories/:id
-- GET /api/transactions?account_id=&category_id=&month=YYYY-MM
-- POST /api/transactions
-- GET /api/transactions/:id
-- PUT /api/transactions/:id
-- DELETE /api/transactions/:id
-
-## Migraciones DB
-- Archivo: db/migrations/001_init.sql
-- Ejecutar: psql "$DATABASE_URL" -f db/migrations/001_init.sql
-
-## Docker (EasyPanel)
-- Dockerfile (raiz)
-
-## Roadmap corto
-1) CRUD de transacciones y categorias
-2) Dashboard y reportes base
-3) Presupuestos y alertas
-4) Metas de ahorro
-5) Importacion/exportacion
-
-## Principios
-- Privacidad por defecto
-- Sin telemetria
-- Datos portables
+## Notas
+- Seed de datos demo al primer load.
+- Persistencia local con versionado de schema.
+- Atajos: "n" nueva transaccion, "/" foco en busqueda.
