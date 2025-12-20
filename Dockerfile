@@ -7,6 +7,7 @@ FROM node:20-alpine AS build
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+RUN corepack enable && pnpm prisma:generate --schema prisma/schema.prisma
 RUN corepack enable && pnpm build
 
 FROM node:20-alpine AS runner
