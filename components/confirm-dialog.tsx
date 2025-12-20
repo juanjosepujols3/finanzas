@@ -22,8 +22,8 @@ export default function ConfirmDialog({
     <>
       {children(() => setOpen(true))}
       {open && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/50 px-4 py-10 md:items-center">
-          <div className="w-full max-w-md rounded-2xl bg-card p-6 shadow-card">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4 py-8">
+          <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl bg-card p-6 shadow-card">
             <h3 className="text-lg font-semibold">{title}</h3>
             {description && (
               <p className="mt-2 text-sm text-muted-foreground">{description}</p>

@@ -229,8 +229,8 @@ export default function TransactionsPage() {
       </Card>
 
       {open && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/50 px-4 py-10 md:items-center">
-          <div className="w-full max-w-2xl rounded-2xl bg-card p-6 shadow-card">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4 py-8">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-card p-6 shadow-card">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold">
                 {editingTransaction ? "Editar transaccion" : "Nueva transaccion"}
