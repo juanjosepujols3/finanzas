@@ -17,12 +17,14 @@ export default function TransactionForm({
   categories,
   initialValues,
   onSubmit,
-  submitLabel = "Guardar"
+  submitLabel = "Guardar",
+  defaultDate
 }: {
   categories: Category[];
   initialValues?: Partial<Transaction>;
   onSubmit: (values: TransactionFormValues) => void;
   submitLabel?: string;
+  defaultDate?: string;
 }) {
   const {
     register,
@@ -33,7 +35,10 @@ export default function TransactionForm({
     defaultValues: {
       type: initialValues?.type ?? "expense",
       amount: initialValues?.amount ?? 0,
-      date: initialValues?.date ?? new Date().toISOString().slice(0, 10),
+      date:
+        initialValues?.date ??
+        defaultDate ??
+        new Date().toISOString().slice(0, 10),
       categoryId: initialValues?.categoryId ?? categories[0]?.id ?? "",
       note: initialValues?.note ?? "",
       method: initialValues?.method ?? "card",

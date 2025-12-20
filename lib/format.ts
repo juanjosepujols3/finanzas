@@ -28,3 +28,12 @@ export function formatCompact(
 export function formatMonthLabel(date: Date) {
   return date.toLocaleDateString("es-DO", { month: "short", year: "numeric" });
 }
+
+export function formatDayLabel(dateString: string) {
+  const date = new Date(`${dateString}T00:00:00`);
+  return date.toLocaleDateString("es-DO", {
+    weekday: "short",
+    day: "2-digit",
+    month: "short"
+  });
+}
