@@ -201,8 +201,8 @@ export default function SettingsPage() {
       </Card>
 
       {editing && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4 py-8">
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-card p-6 shadow-card">
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-4 sm:p-6">
+          <div className="max-h-[85dvh] w-full max-w-lg overflow-y-auto rounded-2xl bg-card p-6 shadow-card">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold">
                 {editingCategory ? "Editar categoria" : "Nueva categoria"}
