@@ -127,13 +127,13 @@ export default function LoginPage() {
               <div className="grid gap-3">
                 <Button
                   variant="outline"
-                  onClick={() => signIn("google")}
+                  onClick={() => signIn("google", { callbackUrl: "/" })}
                 >
                   Google
                 </Button>
                 <Button
                   variant="outline"
-                  onClick={() => signIn("github")}
+                  onClick={() => signIn("github", { callbackUrl: "/" })}
                 >
                   <Github className="h-4 w-4" />
                   GitHub
