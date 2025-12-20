@@ -119,6 +119,12 @@ export default function AssistantBar() {
 
   const handleSubmit = async () => {
     if (!prompt.trim()) return;
+    const cleaned = prompt.trim().toLowerCase();
+    if (["hola", "hello", "hey", "buenas", "buenos dias", "buenas tardes"].includes(cleaned)) {
+      setReply("Hola. Dime tu meta o lo que quieres mejorar y te preparo un plan.");
+      setPlan(null);
+      return;
+    }
     setLoading(true);
     setReply(null);
     setPlan(null);
@@ -135,7 +141,12 @@ export default function AssistantBar() {
       if (data.format === "structured") {
         setPlan(data.data);
       } else {
-        setReply(data.reply ?? "Sin respuesta");
+        const text = data.reply ?? "Sin respuesta";
+        if (text.trim().startsWith("{")) {
+          setReply("Listo. Para un plan mas claro, intenta describir tu meta y fecha objetivo.");
+        } else {
+          setReply(text);
+        }
       }
     } catch (error) {
       toast.error("No se pudo generar la respuesta");

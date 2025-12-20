@@ -22,7 +22,7 @@ export const aiPlanSchema = z.object({
       z.object({
         category: z.string().min(1),
         action: z.string().min(1),
-        monthlyImpact: z.coerce.number().nonnegative()
+        monthlyImpact: z.coerce.number()
       })
     )
     .optional(),
