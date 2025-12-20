@@ -36,7 +36,7 @@ export default function Header() {
           {hydrated && (
             <MonthPicker value={selectedMonth} onChange={setSelectedMonth} />
           )}
-          <QuickAddDialog />
+          {pathname !== "/transactions" && <QuickAddDialog />}
           <ThemeToggle />
           {data?.user && (
             <Button variant="outline" onClick={() => signOut()}>
