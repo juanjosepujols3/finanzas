@@ -1,6 +1,6 @@
 # Finanzas personales (local)
 
-App local para administrar ingresos, gastos, presupuestos y metas sin depender de la nube. Pensada para uso offline y con control total de los datos.
+App web para administrar ingresos, gastos, presupuestos y metas. Pensada para una experiencia simple y con datos en tu propia infraestructura.
 
 ## Vision
 - Simple y rapida de usar
@@ -57,11 +57,27 @@ App local para administrar ingresos, gastos, presupuestos y metas sin depender d
 - Tendencia 6-12 meses (linea)
 - Top 10 gastos del mes
 
-## Stack propuesto (local first)
-- App web local (desktop) con Electron o Tauri
-- Frontend: React o Svelte
-- DB local: SQLite
+## Stack propuesto
+- Frontend: React (Vite)
+- Backend: Node.js + Express
+- DB: Postgres
+- Infra: Docker + EasyPanel
 - Backup: export a CSV y JSON
+
+## Wireframes (boceto textual)
+- Dashboard: tarjetas de balance, gastos del mes, alertas de presupuesto, metas destacadas
+- Transacciones: tabla con filtros por mes, categoria, cuenta, tipo
+- Cuentas: lista de cuentas con saldo y acceso a movimientos
+- Presupuestos: tabla por categoria, limite, % usado
+- Metas: cards con progreso y aporte sugerido
+- Reportes: graficas de distribucion y tendencia
+
+## Flujo de pantallas
+- Login -> Dashboard
+- Dashboard -> Transacciones -> Detalle/Edicion
+- Dashboard -> Presupuestos -> Ajustar limite
+- Dashboard -> Metas -> Aporte
+- Cuentas -> Movimientos -> Nueva transaccion
 
 ## Roadmap corto
 1) CRUD de transacciones y categorias
