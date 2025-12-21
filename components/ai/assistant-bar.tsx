@@ -518,6 +518,7 @@ export default function AssistantBar() {
                 {plan.goal && (
                   <Button
                     onClick={() => {
+                      if (!plan.goal) return;
                       addGoal({
                         id: createId("goal"),
                         name: plan.goal.name,
