@@ -25,7 +25,15 @@ export default function AssistantBar() {
   const [model, setModel] = useState("gpt-4o-mini");
 
   const { selectedMonth } = useUIStore();
-  const { transactions, categories, budgets, goals, settings, addGoal } =
+  const {
+    transactions,
+    categories,
+    budgets,
+    goals,
+    settings,
+    addGoal,
+    addTransaction
+  } =
     useFinanceStore(
       (state) => ({
         transactions: state.transactions,
@@ -33,7 +41,8 @@ export default function AssistantBar() {
         budgets: state.budgets,
         goals: state.goals,
         settings: state.settings,
-        addGoal: state.addGoal
+        addGoal: state.addGoal,
+        addTransaction: state.addTransaction
       })
     );
 
